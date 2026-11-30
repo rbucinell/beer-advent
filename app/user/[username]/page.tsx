@@ -21,6 +21,7 @@ export default function UserPage() {
   const { users, usersError, usersLoading } = useUserByUsername(username);
   const user = users?.at(0);
   const userId = user?._id.toString();
+  console.log( user, userId )
   const { beers, beersError, beersLoading } = useUserBeers(userId || '');
 
   // Group beers by year
@@ -32,6 +33,7 @@ export default function UserPage() {
         acc[year] = [];
       }
       acc[year].push(beer);
+      console.log(' acc', acc);
       return acc;
     }, {} as Record<number, IBeer[]>);
   }, [beers]);
